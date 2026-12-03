@@ -1,4 +1,4 @@
-# AquaSense — Daily Water Usage Monitor
+# Mizu — Daily Water Usage Monitor
 
 Problem statement **19**, Sustainable Development and Green Campus. A Java backend for recording hostel water consumption and flagging usage above configurable location targets.
 
@@ -18,7 +18,7 @@ To build a runnable jar:
 
 ```bash
 ./mvnw package
-java -jar target/aquasense-0.0.1-SNAPSHOT.jar
+java -jar target/mizu-0.0.1-SNAPSHOT.jar
 ```
 
 Independent Java core checks (no Maven or downloaded dependencies):

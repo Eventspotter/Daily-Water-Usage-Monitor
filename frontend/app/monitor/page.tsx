@@ -19,7 +19,7 @@ export default function MonitorPage() {
         </h1>
         <p>
           Register campus locations, record daily litres used, and review
-          target exceedance powered by the AquaSense Spring Boot API.
+          target exceedance powered by the Mizu Spring Boot API.
         </p>
       </div>
       <MonitorWorkspace />

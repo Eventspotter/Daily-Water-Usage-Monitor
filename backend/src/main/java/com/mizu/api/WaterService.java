@@ -1,7 +1,7 @@
-package com.aquasense.api;
-import com.aquasense.api.Models.*;
-import com.aquasense.core.*;
-import com.aquasense.data.WaterRepository;
+package com.mizu.api;
+import com.mizu.api.Models.*;
+import com.mizu.core.*;
+import com.mizu.data.WaterRepository;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;

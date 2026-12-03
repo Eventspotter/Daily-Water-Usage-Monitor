@@ -1,6 +1,6 @@
-package com.aquasense.api;
-import com.aquasense.api.Models.*;
-import com.aquasense.core.UsageAnalytics;
+package com.mizu.api;
+import com.mizu.api.Models.*;
+import com.mizu.core.UsageAnalytics;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 public class WaterController {
  private final WaterService service;
  public WaterController(WaterService service) { this.service=service; }
- @GetMapping("/health") public Map<String,String> health() { return Map.of("status","UP","application","AquaSense"); }
+ @GetMapping("/health") public Map<String,String> health() { return Map.of("status","UP","application","Mizu"); }
  @GetMapping("/locations") public List<Location> locations() { return service.locations(); }
  @PostMapping("/locations") @ResponseStatus(HttpStatus.CREATED)
  public Location addLocation(@RequestBody LocationInput input) { return service.addLocation(input); }

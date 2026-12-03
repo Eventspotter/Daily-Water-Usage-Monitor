@@ -1,4 +1,4 @@
-package com.aquasense.api;
+package com.mizu.api;
 import java.util.Map;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.*;

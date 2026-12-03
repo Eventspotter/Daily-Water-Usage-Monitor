@@ -1,4 +1,4 @@
-package com.aquasense.core;
+package com.mizu.core;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;

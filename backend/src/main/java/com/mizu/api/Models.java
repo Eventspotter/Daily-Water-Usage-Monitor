@@ -1,7 +1,7 @@
-package com.aquasense.api;
+package com.mizu.api;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import com.aquasense.core.UsageAnalytics;
+import com.mizu.core.UsageAnalytics;
 public final class Models {
  private Models() {}
  public record Location(long id, String name, BigDecimal targetLitres) {}

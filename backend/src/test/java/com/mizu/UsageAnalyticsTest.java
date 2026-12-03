@@ -1,5 +1,5 @@
-package com.aquasense;
-import com.aquasense.core.*;
+package com.mizu;
+import com.mizu.core.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;

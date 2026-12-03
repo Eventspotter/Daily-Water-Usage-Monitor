@@ -1,6 +1,6 @@
-package com.aquasense.data;
-import com.aquasense.api.Models.Location;
-import com.aquasense.core.WaterReading;
+package com.mizu.data;
+import com.mizu.api.Models.Location;
+import com.mizu.core.WaterReading;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.sql.Date;
