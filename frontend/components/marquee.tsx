@@ -1,8 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
-import { Pause, Play } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Fragment } from "react";
 
 /** Two identical, viewport-wide groups make the loop seamless at any width. */
 export function Marquee({
@@ -14,10 +12,8 @@ export function Marquee({
   className: string;
   separator: string;
 }) {
-  const [paused, setPaused] = useState(false);
-
   return (
-    <div className={`${className} marquee`} data-paused={paused}>
+    <div className={`${className} marquee`}>
       <p className="sr-only">{items.join(" · ")}</p>
       <div className="marquee-viewport" aria-hidden="true">
         <div className="marquee-track">
@@ -33,20 +29,6 @@ export function Marquee({
           ))}
         </div>
       </div>
-      <Button
-        variant="unstyled"
-        className="marquee-toggle"
-        aria-label="Pause scrolling text"
-        aria-pressed={paused}
-        title={paused ? "Resume scrolling text" : "Pause scrolling text"}
-        onClick={() => setPaused((value) => !value)}
-      >
-        {paused ? (
-          <Play size={15} aria-hidden="true" />
-        ) : (
-          <Pause size={15} aria-hidden="true" />
-        )}
-      </Button>
     </div>
   );
 }

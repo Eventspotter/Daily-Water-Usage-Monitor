@@ -1822,10 +1822,6 @@ h2.motion-ready.motion-in {
   translate: 0 var(--scroll-shift, 0px);
 }
 
-.motion-enabled .little-sun {
-  rotate: var(--scroll-turn, 0deg);
-}
-
 .motion-enabled .gather-image > img {
   scale: 1.13;
   translate: 0 var(--scroll-shift, 0px);

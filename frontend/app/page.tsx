@@ -3,7 +3,6 @@ import Link from "next/link";
 import ocean from "@/public/assets/ocean.webp";
 import { KanjiMark } from "@/components/kanji-mark";
 import { Marquee } from "@/components/marquee";
-import { WaterRipple } from "@/components/water-ripple";
 import { RitualExplorer } from "@/components/ritual-explorer";
 import { VisitSelector } from "@/components/visit-selector";
 import { Pause } from "@/components/pause";
@@ -56,7 +55,6 @@ export default function Home() {
           >
             Scroll a little slower <span aria-hidden="true">↓</span>
           </a>
-          <WaterRipple />
         </div>
       </section>
 
