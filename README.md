@@ -176,7 +176,7 @@ cd frontend && npm run typecheck && npm run build
 
 ## 👥 Team
 
-**Team Name:** `localhost:5000`
+**Team Name:** `localhost:5173`
 
 | Member |
 |---|
