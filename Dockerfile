@@ -16,6 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends openjdk-17-jre-
 WORKDIR /app
 COPY --from=frontend-build /app/frontend/.next/standalone ./frontend/
 COPY --from=frontend-build /app/frontend/.next/static ./frontend/.next/static
+COPY --from=frontend-build /app/frontend/public ./frontend/public
 COPY --from=backend-build /app/backend/target/mizu-0.0.1-SNAPSHOT.jar ./backend.jar
 COPY deploy/nginx.conf /etc/nginx/nginx.conf
 COPY deploy/supervisord.conf /etc/supervisor/conf.d/mizu.conf
