@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+# Small Maven launcher. Downloads an official distribution only if Maven is absent.
+set -eu
+cd "$(dirname "$0")"
+if command -v mvn >/dev/null 2>&1; then exec mvn "$@"; fi
+version=3.9.11
+maven_dir="$PWD/.tools/apache-maven-$version"
+if [ ! -x "$maven_dir/bin/mvn" ]; then
+ mkdir -p .tools
+ archive="apache-maven-$version-bin.tar.gz"
+ base="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/$version"
+ temp_dir=$(mktemp -d "$PWD/.tools/download.XXXXXX")
+ trap 'rm -rf "$temp_dir"' EXIT HUP INT TERM
+ echo "Downloading Maven $version (internet required for first build)..."
+ curl --fail --location --connect-timeout 15 --max-time 180 "$base/$archive" -o "$temp_dir/$archive"
+ curl --fail --location --connect-timeout 15 --max-time 30 "$base/$archive.sha512" -o "$temp_dir/checksum"
+ checksum=$(awk '{print $1}' "$temp_dir/checksum")
+ printf '%s  %s\n' "$checksum" "$temp_dir/$archive" | sha512sum --check --status
+ tar -xzf "$temp_dir/$archive" -C .tools
+ rm -rf "$temp_dir"
+ trap - EXIT HUP INT TERM
+fi
+exec "$maven_dir/bin/mvn" "$@"

@@ -1,0 +1,27 @@
+# Build and test outputs
+/backend/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Local database & downloaded tools
+/backend/data/
+/backend/.tools/
+*.db
+*.mv.db
+*.trace.db
+
+# Logs and temp files
+*.log
+*.tmp
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
