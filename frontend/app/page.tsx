@@ -10,6 +10,8 @@ import { Pause } from "@/components/pause";
 import { FaqPreview } from "@/components/faq-preview";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { TypedText } from "@/components/typed-text";
+import { TopographicContours } from "@/components/topographic-contours";
 
 export default function Home() {
   return (
@@ -29,7 +31,7 @@ export default function Home() {
           <h1 id="hero-title">
             Know where your
             <br />
-            <em>water goes.</em>
+            <TypedText phrases={["water goes.", "litres go.", "targets sit.", "excess hides."]} />
           </h1>
           <p>
             Daily readings. Clear location targets.
@@ -73,7 +75,8 @@ export default function Home() {
         ]}
       />
 
-      <section id="place" className="place-section section-pad" data-reveal>
+      <section id="place" className="place-section section-pad" data-reveal style={{ position: "relative", overflow: "hidden" }}>
+        <TopographicContours />
         <div className="place-lead">
           <p className="eyebrow">Green campus water accountability</p>
           <h2>
