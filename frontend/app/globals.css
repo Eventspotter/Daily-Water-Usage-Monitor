@@ -2397,3 +2397,213 @@ h2.motion-ready.motion-in {
     opacity: 0;
   }
 }
+
+/* Water Drop Fall & Splash Page Transition */
+.water-drop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.water-drop-svg {
+  position: absolute;
+  left: var(--drop-x);
+  top: var(--drop-y);
+  width: 42px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 12px rgba(143, 211, 232, 0.7));
+  animation: waterDropFall 0.44s cubic-bezier(0.55, 0.055, 0.675, 0.19) forwards;
+}
+
+@keyframes waterDropFall {
+  0% {
+    top: var(--drop-y);
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.9;
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1.05, 0.95);
+    opacity: 1;
+  }
+  85% {
+    transform: translate(-50%, -50%) scale(0.88, 1.22);
+    opacity: 1;
+  }
+  100% {
+    top: calc(100vh - 18px);
+    transform: translate(-50%, -50%) scale(1.35, 0.45);
+    opacity: 0;
+  }
+}
+
+.water-splash-ring {
+  position: absolute;
+  left: var(--drop-x);
+  bottom: 12px;
+  width: 32px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3.5px solid rgba(224, 247, 255, 0.95);
+  box-shadow: 0 0 16px rgba(143, 211, 232, 0.8);
+  transform: translate(-50%, 0) scale(0);
+  opacity: 0;
+}
+
+.water-splash-ring--1 {
+  animation: splashRing 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+}
+
+.water-splash-ring--2 {
+  animation: splashRing 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+}
+
+@keyframes splashRing {
+  0% {
+    transform: translate(-50%, 0) scale(0.3);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, 0) scale(28, 10);
+    opacity: 0;
+  }
+}
+
+.splash-particle {
+  position: absolute;
+  left: var(--drop-x);
+  bottom: 16px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #e0f7ff;
+  box-shadow: 0 0 10px rgba(143, 211, 232, 0.9);
+  opacity: 0;
+}
+
+.splash-particle--1 {
+  animation: splashArc1 0.56s cubic-bezier(0.2, 0.8, 0.4, 1) 0.42s forwards;
+}
+.splash-particle--2 {
+  animation: splashArc2 0.58s cubic-bezier(0.2, 0.8, 0.4, 1) 0.42s forwards;
+}
+.splash-particle--3 {
+  animation: splashArc3 0.54s cubic-bezier(0.2, 0.8, 0.4, 1) 0.43s forwards;
+}
+.splash-particle--4 {
+  animation: splashArc4 0.6s cubic-bezier(0.2, 0.8, 0.4, 1) 0.43s forwards;
+}
+.splash-particle--5 {
+  animation: splashArc5 0.55s cubic-bezier(0.2, 0.8, 0.4, 1) 0.44s forwards;
+}
+
+@keyframes splashArc1 {
+  0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  100% { transform: translate(calc(-50% - 260px), -28px) scale(0.25); opacity: 0; }
+}
+@keyframes splashArc2 {
+  0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  100% { transform: translate(calc(-50% + 260px), -26px) scale(0.25); opacity: 0; }
+}
+@keyframes splashArc3 {
+  0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  100% { transform: translate(calc(-50% - 170px), -45px) scale(0.3); opacity: 0; }
+}
+@keyframes splashArc4 {
+  0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  100% { transform: translate(calc(-50% + 175px), -42px) scale(0.3); opacity: 0; }
+}
+@keyframes splashArc5 {
+  0% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+  100% { transform: translate(calc(-50% + 320px), -14px) scale(0.2); opacity: 0; }
+}
+
+.water-splash-wash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--drop-x) 100%,
+    rgba(24, 62, 74, 0.95) 0%,
+    rgba(15, 39, 48, 0.98) 60%
+  );
+  opacity: 0;
+  animation: splashWash 0.38s ease-out 0.68s forwards;
+}
+
+@keyframes splashWash {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Sea wave motion for hero ocean background */
+.maree-hero {
+  overflow: hidden;
+}
+
+.maree-hero > img {
+  animation: seaWaveMotion 14s ease-in-out infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@keyframes seaWaveMotion {
+  0% {
+    transform: scale(1.06) translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.09) translate3d(-1.2%, -0.8%, 0) rotate(0.4deg);
+  }
+  50% {
+    transform: scale(1.07) translate3d(0.8%, 1%, 0) rotate(-0.3deg);
+  }
+  75% {
+    transform: scale(1.1) translate3d(1.2%, -0.6%, 0) rotate(0.3deg);
+  }
+  100% {
+    transform: scale(1.06) translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maree-hero > img {
+    animation: none;
+  }
+}
+
+.water-splash-crown {
+  position: absolute;
+  left: var(--drop-x);
+  bottom: 8px;
+  width: 260px;
+  height: 130px;
+  transform: translate(-50%, 0) scaleY(0.1) scaleX(0.5);
+  transform-origin: center bottom;
+  opacity: 0;
+  filter: drop-shadow(0 0 14px rgba(168, 224, 240, 0.75));
+  animation: splashCrownBurst 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+}
+
+@keyframes splashCrownBurst {
+  0% {
+    transform: translate(-50%, 0) scaleY(0.15) scaleX(0.3);
+    opacity: 0;
+  }
+  25% {
+    transform: translate(-50%, 0) scaleY(0.55) scaleX(1.5);
+    opacity: 1;
+  }
+  65% {
+    transform: translate(-50%, 0) scaleY(0.45) scaleX(2.1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, 0) scaleY(0.25) scaleX(2.6);
+    opacity: 0;
+  }
+}

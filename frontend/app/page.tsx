@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { TypedText } from "@/components/typed-text";
 import { TopographicContours } from "@/components/topographic-contours";
+import { WaterDropButton } from "@/components/water-drop-button";
 
 export default function Home() {
   return (
@@ -38,14 +39,9 @@ export default function Home() {
             <br />
             Track campus consumption and spot excess early.
           </p>
-          <Button
-            variant="unstyled"
-            className="button light"
-            nativeButton={false}
-            render={<Link href="/monitor" />}
-          >
+          <WaterDropButton href="/monitor" className="button light">
             Open live monitor <span aria-hidden="true">↗︎</span>
-          </Button>
+          </WaterDropButton>
         </div>
         <div className="hero-bottom">
           <span>
